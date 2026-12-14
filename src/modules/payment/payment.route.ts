@@ -31,10 +31,11 @@ router.get(
 export const PaymentRoutes = router;
 
 /**
- * Mounted separately at /credit-packs. The catalogue is readable by any
- * authenticated user so a company can see prices before committing to a role.
+ * Mounted separately at /credit-packs. The catalogue is public: the pricing
+ * page has to show real prices to visitors who have not signed up yet, and a
+ * price list carries nothing worth protecting.
  */
 const packRouter = Router();
-packRouter.get('/', auth(), PaymentController.listPacks);
+packRouter.get('/', PaymentController.listPacks);
 
 export const CreditPackRoutes = packRouter;
